@@ -1,1 +1,22 @@
-{"slug":"benvinguda-a-la-nova-web","date":"2026-12-01","category":"Comissió","exerciseId":"2027","featured":true,"published":true,"translations":{"va":{"title":"Benvinguts a la nova web","summary":"Esta és una primera mostra de l’estructura digital dels Velluters.","body":"La nova web recull l’activitat de la comissió i prepara l’accés a la memòria històrica."},"es":{"title":"Bienvenidos a la nueva web","summary":"Este es una primera muestra de la estructura digital de Els Velluters.","body":"La nueva web recoge la actividad de la comisión y prepara el acceso a la memoria histórica."}}}
+{
+  "slug": "benvinguda-a-la-nova-web",
+  "date": "2026-12-01",
+  "category": "Comissió",
+  "exerciseId": "2027",
+  "relatedActivityIds": [],
+  "featured": true,
+  "status": "published",
+  "published": true,
+  "translations": {
+    "va": {
+      "title": "Benvinguts a la nova web",
+      "summary": "Esta és una primera mostra de l’estructura digital dels Velluters.",
+      "body": "La nova web recull l’activitat de la comissió i prepara l’accés a la memòria històrica."
+    },
+    "es": {
+      "title": "Bienvenidos a la nueva web",
+      "summary": "Este es una primera muestra de la estructura digital de Els Velluters.",
+      "body": "La nueva web recoge la actividad de la comisión y prepara el acceso a la memoria histórica."
+    }
+  }
+}
