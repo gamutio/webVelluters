@@ -1,0 +1,5 @@
+---
+const { item, lang='va' } = Astro.props;
+const t=item.data.translations[lang];
+---
+<article class="monument-card"><div class="monument-image">{item.data.mainImage?<img src={item.data.mainImage} alt={t.title}/>:<span>{lang==='va'?'Imatge pendent':'Imagen pendiente'}</span>}</div><div class="monument-body"><p class="eyebrow">{item.data.type==='major'?(lang==='va'?'Monument major':'Monumento mayor'):(lang==='va'?'Monument infantil':'Monumento infantil')}</p><h2><a href={`/${lang}/monuments/${item.data.translations[lang].slug}/`}>{t.title}</a></h2><p>{item.data.artist ? `${lang==='va'?'Artista':'Artista'}: ${item.data.artist}` : (lang==='va'?'Artista pendent':'Artista pendiente')}</p></div></article>

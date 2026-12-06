@@ -1,0 +1,14 @@
+---
+const { lang = "va" } = Astro.props;
+const va = lang === "va";
+---
+<footer class="site-footer">
+  <div class="footer-brand"><span class="footer-mark">V</span><div><strong>ELS VELLUTERS</strong><p>Falla Avinguda de l’Oest · València</p></div></div>
+  <div class="footer-links">
+    <a href={`/${lang}/${va?'activitats':'actividades'}/`}>{va?'Activitats':'Actividades'}</a>
+    <a href={`/${lang}/${va?'monuments':'monumentos'}/`}>{va?'Monuments':'Monumentos'}</a>
+    <a href={`/${lang}/${va?'contacte':'contacto'}/`}>{va?'Contacte':'Contacto'}</a>
+  </div>
+  <div class="footer-social"><span>#somvelluters</span><span>#juntsmés</span></div>
+  <small>© {new Date().getFullYear()} Falla Els Velluters</small>
+</footer>

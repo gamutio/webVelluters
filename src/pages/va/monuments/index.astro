@@ -1,0 +1,6 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import { getCollection } from 'astro:content';
+const monuments=(await getCollection('monuments')).filter(m=>m.data.status==='published').sort((a,b)=>b.data.exerciseId.localeCompare(a.data.exerciseId));
+---
+<MainLayout lang="va" title="Monuments" description="Monuments major i infantil per exercici."><section class="page-hero"><p class="eyebrow">ART I MEMÒRIA</p><h1>Els nostres monuments</h1><p>Falla major i infantil, artistes i exercicis documentats.</p></section><section class="section-wrap section"><p class="notice">Fitxes provisionals pendents de validar amb la comissió.</p><div class="monument-grid">{monuments.map(item=>{const t=item.data.translations.va;return <article class="monument-card"><div class="monument-image">{item.data.mainImage?<img src={item.data.mainImage} alt={t.title}/>:<span style="font:600 36px var(--serif);color:var(--navy)">{t.title}</span>}</div><div class="monument-body"><p class="eyebrow">{item.data.type==='major'?'Monument major':'Monument infantil'} · {item.data.exerciseId}</p><h2><a href={`/va/monuments/${t.slug}/`}>{t.title}</a></h2><p>{item.data.artist ? `Artista: ${item.data.artist}` : 'Artista pendent de validar'}</p></div></article>})}</div></section></MainLayout>

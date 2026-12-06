@@ -1,0 +1,7 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths(){const items=(await getCollection('monuments')).filter(item=>item.data.status==='published');return items.map(item=>({params:{slug:item.data.translations.va.slug||item.id},props:{item}}));}
+const {item}=Astro.props; const t=item.data.translations.va;
+---
+<MainLayout lang="va" title={t.title} description={t.description||''}><section class="page-hero"><p class="eyebrow">{item.data.type==='major'?'Monument major':'Monument infantil'} · {item.data.exerciseId}</p><h1>{t.title}</h1></section><section class="section-wrap section"><div class="monument-card">{item.data.mainImage&&<div class="monument-image"><img src={item.data.mainImage} alt={t.title}/></div>}<div class="monument-body"><p>{t.description||''}</p><p><strong>Artista:</strong> {item.data.artist||'Pendent de validar'}</p><p><strong>Lema:</strong> {item.data.motto||'Pendent de validar'}</p></div></div></section></MainLayout>

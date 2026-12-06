@@ -1,0 +1,9 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import { getCollection } from 'astro:content';
+import NewsCard from '../../../components/NewsCard.astro';
+import EventCard from '../../../components/EventCard.astro';
+const news = (await getCollection('news')).filter(n=>n.data.status==='published' && n.data.published !== false).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
+const events = (await getCollection('events')).filter(e=>e.data.status==='published' && e.data.published !== false).sort((a,b)=>a.data.startDateTime.getTime()-b.data.startDateTime.getTime());
+---
+<MainLayout lang="va" title="Actualitat i agenda" description="Notícies i pròxims actes de la Falla Els Velluters."><section class="page-hero"><p class="eyebrow">NOTÍCIES I AGENDA</p><h1>Actualitat i agenda</h1><p>Tot el que passa a la comissió, organitzat i apropat a les persones.</p></section><section class="section-wrap section"><h2 style="font:600 34px var(--serif)">Notícies</h2><div class="feature-grid">{news.map(item=><NewsCard item={item} lang="va"/>)} </div><h2 style="font:600 34px var(--serif);margin-top:60px">Pròxims actes</h2><div class="event-list">{events.map(item=><EventCard item={item} lang="va"/>)}</div></section></MainLayout>

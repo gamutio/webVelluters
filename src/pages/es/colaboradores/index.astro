@@ -1,0 +1,5 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+const sponsors=['Colaborador 1','Colaborador 2','Colaborador 3','Colaborador 4'];
+---
+<MainLayout lang="es" title="Colaboradores" description="Empresas y entidades que colaboran con la Falla Els Velluters."><section class="page-hero"><p class="eyebrow">AMIGOS DE LA FALLA</p><h1>Colaboradores</h1><p>Comercios, empresas y entidades que hacen posible que los proyectos de la comisión sean una realidad.</p></section><section class="section-wrap section"><p class="notice">Logotipos y datos pendientes de validación y aportación por parte de la comisión.</p><div class="sponsor-grid">{sponsors.map((name,i)=><article class="sponsor-card"><div><div class="sponsor-logo">{i+1}</div><h3>{name}</h3><p>Colaborador de la comisión</p></div></article>)}</div></section></MainLayout>

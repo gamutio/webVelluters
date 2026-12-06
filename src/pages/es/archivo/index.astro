@@ -1,0 +1,5 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+const years=[['2027','La màquina de l’enganyifa'],['2026','Ejercicio anterior'],['2025','Patrimonio y memoria'],['2024','Historia reciente']];
+---
+<MainLayout lang="es" title="Archivo histórico" description="Consulta cronológica y por ejercicios de la historia de Els Velluters."><section class="page-hero"><p class="eyebrow">MEMORIA Y PATRIMONIO</p><h1>Archivo histórico</h1><p>Una estructura preparada para conservar la trayectoria, los ejercicios, las personas y las fotos de la comisión.</p></section><section class="section-wrap section"><p class="notice">Archivo en construcción: los contenidos definitivos están pendientes de incorporarse.</p><div class="timeline">{years.map(([year,title])=> <article class="timeline-item"><h3>{year}</h3><p>{title}</p></article>)}</div></section></MainLayout>

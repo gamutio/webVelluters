@@ -1,0 +1,627 @@
+media:
+  - name: images
+    label: Imágenes
+    input: public/images
+    output: /images
+  - name: documents
+    label: Documentos
+    input: public/documents
+    output: /documents
+
+content:
+  - name: news
+    label: Noticias
+    type: collection
+    path: src/content/news
+    filename: "{primary}.json"
+    format: json
+    view:
+      fields: [slug, date, category, status]
+      primary: slug
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: slug
+        label: Identificador
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+      - name: date
+        label: Fecha
+        type: date
+        required: true
+      - name: category
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values: [Comissió, Cultura, Esport, Solidaritat, Història, Altres]
+      - name: exerciseId
+        label: Exercici
+        type: reference
+        options:
+          collection: exercises
+          value: "{id}"
+          label: "{year}"
+      - name: image
+        label: Imagen principal
+        type: image
+        options:
+          media: images
+      - name: relatedActivityIds
+        label: Actividades relacionadas
+        type: reference
+        list: true
+        options:
+          collection: activities
+          value: "{id}"
+          label: "{slug}"
+      - name: featured
+        label: Destacada
+        type: boolean
+        default: false
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+      - name: published
+        label: Visible públicamente
+        type: boolean
+        default: false
+        description: Compatibilidad con publicaciones existentes. Manténgalo activado solo cuando el estado sea Publicado.
+      - name: translations
+        label: Traducciones
+        type: object
+        fields:
+          - name: va
+            label: Valenciano
+            type: object
+            fields:
+              - { name: title, label: Título, type: string, required: true }
+              - { name: summary, label: Resumen, type: text }
+              - { name: body, label: Contenido, type: rich-text }
+              - { name: slug, label: URL valenciana, type: string, pattern: "^[a-z0-9-]+$" }
+          - name: es
+            label: Castellano
+            type: object
+            fields:
+              - { name: title, label: Título, type: string, required: true }
+              - { name: summary, label: Resumen, type: text }
+              - { name: body, label: Contenido, type: rich-text }
+              - { name: slug, label: URL castellana, type: string, pattern: "^[a-z0-9-]+$" }
+
+  - name: events
+    label: Agenda
+    type: collection
+    path: src/content/events
+    filename: "{primary}.json"
+    view:
+      fields: [slug, startDateTime, location, status]
+      primary: slug
+      default: { sort: startDateTime, order: asc }
+    fields:
+      - { name: slug, label: Identificador, type: string, required: true, pattern: "^[a-z0-9-]+$" }
+      - { name: startDateTime, label: Inicio, type: date, required: true }
+      - { name: endDateTime, label: Final, type: date }
+      - { name: location, label: Lugar, type: string }
+      - { name: address, label: Dirección, type: string }
+      - name: category
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values: [Comissió, Cultural, Esport, Religiós, Infantil, Altres]
+      - name: exerciseId
+        label: Exercici
+        type: reference
+        options: { collection: exercises, value: "{id}", label: "{year}" }
+      - name: activityId
+        label: Actividad
+        type: reference
+        options: { collection: activities, value: "{id}", label: "{slug}" }
+      - name: image
+        label: Imagen
+        type: image
+        options: { media: images }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+      - { name: published, label: Visible públicamente, type: boolean, default: false }
+      - name: translations
+        label: Traducciones
+        type: object
+        fields:
+          - name: va
+            label: Valenciano
+            type: object
+            fields:
+              - { name: title, label: Título, type: string, required: true }
+              - { name: summary, label: Resumen, type: text }
+              - { name: body, label: Contenido, type: rich-text }
+              - { name: slug, label: URL valenciana, type: string }
+          - name: es
+            label: Castellano
+            type: object
+            fields:
+              - { name: title, label: Título, type: string, required: true }
+              - { name: summary, label: Resumen, type: text }
+              - { name: body, label: Contenido, type: rich-text }
+              - { name: slug, label: URL castellana, type: string }
+
+  - name: activities
+    label: Actividades
+    type: collection
+    path: src/content/activities
+    filename: "{primary}.json"
+    view: { fields: [slug, category, status], primary: slug }
+    fields:
+      - { name: slug, label: Identificador, type: string, required: true, pattern: "^[a-z0-9-]+$" }
+      - name: category
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values: [Cultura, Teatro, Cabalgata del Ninot, Llibret, Deportes, Gala del Deporte, Belén, Solidaridad, Otras actividades]
+      - name: coverImage
+        label: Imagen destacada
+        type: image
+        options: { media: images }
+      - name: galleryIds
+        label: Galerías
+        type: reference
+        list: true
+        options: { collection: galleries, value: "{id}", label: "{title}" }
+      - name: exerciseIds
+        label: Exercicis
+        type: reference
+        list: true
+        options: { collection: exercises, value: "{id}", label: "{year}" }
+      - name: newsIds
+        label: Noticias
+        type: reference
+        list: true
+        options: { collection: news, value: "{id}", label: "{slug}" }
+      - { name: featured, label: Destacada, type: boolean, default: false }
+      - { name: active, label: Visible, type: boolean, default: true }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+      - { name: published, label: Visible públicamente, type: boolean, default: false }
+      - name: translations
+        label: Traducciones
+        type: object
+        fields:
+          - name: va
+            label: Valenciano
+            type: object
+            fields:
+              - { name: title, label: Título, type: string, required: true }
+              - { name: summary, label: Resumen, type: text }
+              - { name: body, label: Contenido, type: rich-text }
+              - { name: slug, label: URL valenciana, type: string }
+          - name: es
+            label: Castellano
+            type: object
+            fields:
+              - { name: title, label: Título, type: string, required: true }
+              - { name: summary, label: Resumen, type: text }
+              - { name: body, label: Contenido, type: rich-text }
+              - { name: slug, label: URL castellana, type: string }
+
+  - name: exercises
+    label: Exercicios
+    type: collection
+    path: src/content/exercises
+    filename: "{primary}.json"
+    view: { fields: [year, lema, featured], primary: year }
+    fields:
+      - { name: year, label: Denominación, type: string, required: true }
+      - { name: lema, label: Lema, type: string }
+      - { name: presidentId, label: Presidente, type: reference, options: { collection: presidents, value: "{id}", label: "{name}" } }
+      - { name: majorRepresentativeId, label: Faller mayor, type: reference, options: { collection: major-representatives, value: "{id}", label: "{name}" } }
+      - { name: childRepresentativeId, label: Faller infantil, type: reference, options: { collection: representatives, value: "{id}", label: "{name}" } }
+      - { name: startDate, label: Inicio, type: date }
+      - { name: endDate, label: Final, type: date }
+      - { name: featured, label: Ejercicio actual, type: boolean, default: false }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: published
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+      - name: translations
+        label: Traducciones opcionales
+        type: object
+        fields:
+          - name: va
+            label: Valenciano
+            type: object
+            fields:
+              - { name: title, label: Título, type: string }
+              - { name: summary, label: Resumen, type: text }
+              - { name: body, label: Contenido, type: rich-text }
+              - { name: slug, label: URL, type: string }
+          - name: es
+            label: Castellano
+            type: object
+            fields:
+              - { name: title, label: Título, type: string }
+              - { name: summary, label: Resumen, type: text }
+              - { name: body, label: Contenido, type: rich-text }
+              - { name: slug, label: URL, type: string }
+
+  - name: monuments
+    label: Monumentos
+    type: collection
+    path: src/content/monuments
+    filename: "{primary}.json"
+    view: { fields: [exerciseId, type, status], primary: exerciseId }
+    fields:
+      - name: exerciseId
+        label: Exercici
+        type: reference
+        required: true
+        options: { collection: exercises, value: "{id}", label: "{year}" }
+      - name: type
+        label: Tipo
+        type: select
+        required: true
+        options:
+          values:
+            - { value: major, label: Mayor }
+            - { value: minor, label: Infantil }
+            - { value: infantil, label: Infantil (compatibilidad) }
+      - { name: motto, label: Lema, type: string }
+      - { name: artist, label: Artista, type: string }
+      - { name: mainImage, label: Fotografía principal, type: image, options: { media: images } }
+      - { name: sketchImage, label: Boceto, type: image, options: { media: images } }
+      - name: galleryIds
+        label: Galerías
+        type: reference
+        list: true
+        options: { collection: galleries, value: "{id}", label: "{title}" }
+      - { name: awards, label: Premios y reconocimientos, type: string, list: true }
+      - { name: featured, label: Destacado, type: boolean, default: false }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+      - { name: published, label: Visible públicamente, type: boolean, default: false }
+      - name: translations
+        label: Traducciones
+        type: object
+        fields:
+          - name: va
+            label: Valenciano
+            type: object
+            fields:
+              - { name: title, label: Título, type: string, required: true }
+              - { name: summary, label: Resumen, type: text }
+              - { name: body, label: Descripción, type: rich-text }
+              - { name: slug, label: URL valenciana, type: string }
+          - name: es
+            label: Castellano
+            type: object
+            fields:
+              - { name: title, label: Título, type: string, required: true }
+              - { name: summary, label: Resumen, type: text }
+              - { name: body, label: Descripción, type: rich-text }
+              - { name: slug, label: URL castellana, type: string }
+
+  - name: representatives
+    label: Representantes
+    type: collection
+    path: src/content/representatives
+    filename: "{primary}.json"
+    view: { fields: [name, role, exerciseId, status], primary: name }
+    fields:
+      - { name: name, label: Nombre, type: string, required: true }
+      - { name: role, label: Cargo, type: string, required: true }
+      - name: exerciseId
+        label: Exercici
+        type: reference
+        required: true
+        options: { collection: exercises, value: "{id}", label: "{year}" }
+      - { name: photo, label: Fotografía, type: image, options: { media: images } }
+      - { name: biography, label: Biografía, type: text }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: published
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+
+  - name: presidents
+    label: Presidentes
+    type: collection
+    path: src/content/presidents
+    filename: "{primary}.json"
+    operations: { delete: false }
+    view: { fields: [name, startExerciseId, status], primary: name }
+    fields:
+      - { name: name, label: Nombre, type: string, required: true }
+      - name: startExerciseId
+        label: Primer exercici
+        type: reference
+        required: true
+        options: { collection: exercises, value: "{id}", label: "{year}" }
+      - name: endExerciseId
+        label: Último exercici
+        type: reference
+        options: { collection: exercises, value: "{id}", label: "{year}" }
+      - { name: photo, label: Fotografía, type: image, options: { media: images } }
+      - { name: biography, label: Biografía, type: text }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: published
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+
+  - name: major-representatives
+    label: Falleras mayores
+    type: collection
+    path: src/content/major-representatives
+    filename: "{primary}.json"
+    view: { fields: [name, role, exerciseId, status], primary: name }
+    fields:
+      - { name: name, label: Nombre, type: string, required: true }
+      - { name: role, label: Cargo, type: string, required: true }
+      - name: exerciseId
+        label: Exercici
+        type: reference
+        required: true
+        options: { collection: exercises, value: "{id}", label: "{year}" }
+      - { name: photo, label: Fotografía, type: image, options: { media: images } }
+      - { name: biography, label: Biografía, type: text }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: published
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+
+  - name: galleries
+    label: Galerías
+    type: collection
+    path: src/content/galleries
+    filename: "{primary}.json"
+    view: { fields: [title, exerciseId, status], primary: title }
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - { name: description, label: Descripción, type: text }
+      - name: exerciseId
+        label: Exercici
+        type: reference
+        options: { collection: exercises, value: "{id}", label: "{year}" }
+      - name: activityId
+        label: Actividad
+        type: reference
+        options: { collection: activities, value: "{id}", label: "{slug}" }
+      - name: eventId
+        label: Acto
+        type: reference
+        options: { collection: events, value: "{id}", label: "{slug}" }
+      - name: date
+        label: Fecha
+        type: date
+      - name: images
+        label: Fotografías
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: false
+        fields:
+          - { name: src, label: Archivo, type: image, required: true, options: { media: images } }
+          - { name: alt, label: Texto alternativo, type: string, required: true }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+
+  - name: history
+    label: Historia
+    type: collection
+    path: src/content/history
+    filename: "{primary}.json"
+    operations: { delete: false }
+    view: { fields: [period, title, order, status], primary: period, default: { sort: order, order: asc } }
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - { name: period, label: Periodo, type: string, required: true }
+      - { name: startYear, label: Año inicial, type: number }
+      - { name: endYear, label: Año final, type: number }
+      - { name: description, label: Descripción, type: text, required: true }
+      - { name: image, label: Fotografía, type: image, options: { media: images } }
+      - name: galleryIds
+        label: Galerías
+        type: reference
+        list: true
+        options: { collection: galleries, value: "{id}", label: "{title}" }
+      - { name: order, label: Orden, type: number, required: true }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: published
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+
+  - name: sponsors
+    label: Colaboradores
+    type: collection
+    path: src/content/sponsors
+    filename: "{primary}.json"
+    view: { fields: [name, category, order, active], primary: name }
+    fields:
+      - { name: name, label: Nombre, type: string, required: true }
+      - { name: logo, label: Logotipo, type: image, required: true, options: { media: images } }
+      - { name: website, label: Enlace, type: string }
+      - name: category
+        label: Categoría
+        type: select
+        options:
+          values: [Principal, Institucional, Colaborador, Comerç]
+      - { name: order, label: Orden, type: number, default: 0 }
+      - { name: active, label: Presencia pública, type: boolean, default: true }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: published
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+
+  - name: documents
+    label: Documentos
+    type: collection
+    path: src/content/documents
+    filename: "{primary}.json"
+    view: { fields: [title, type, language, status], primary: title }
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - { name: description, label: Descripción, type: text }
+      - name: type
+        label: Tipo documental
+        type: select
+        required: true
+        options:
+          values: [Llibrets, Programas, Carteles, Publicaciones, Documentación histórica, Otros]
+      - name: exerciseId
+        label: Exercici
+        type: reference
+        options: { collection: exercises, value: "{id}", label: "{year}" }
+      - { name: file, label: Archivo, type: file, required: true, options: { media: documents } }
+      - name: language
+        label: Idioma
+        type: select
+        required: true
+        options:
+          values:
+            - { value: va, label: Valenciano }
+            - { value: es, label: Castellano }
+            - { value: both, label: Bilingüe }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+      - { name: published, label: Visible públicamente, type: boolean, default: false }
+
+  - name: pages
+    label: Páginas institucionales
+    type: collection
+    path: src/content/pages
+    filename: "{primary}.json"
+    operations: { delete: false }
+    view: { fields: [title, language, slug, status], primary: title }
+    fields:
+      - { name: slug, label: Identificador, type: string, required: true, pattern: "^[a-z0-9-]+$" }
+      - { name: title, label: Título, type: string, required: true }
+      - { name: description, label: Descripción, type: text }
+      - { name: content, label: Contenido, type: rich-text, required: true }
+      - { name: image, label: Imagen, type: image, options: { media: images } }
+      - name: language
+        label: Idioma
+        type: select
+        required: true
+        options:
+          values:
+            - { value: va, label: Valenciano }
+            - { value: es, label: Castellano }
+      - name: status
+        label: Estado editorial
+        type: select
+        required: true
+        default: draft
+        options:
+          values:
+            - { value: draft, label: Borrador }
+            - { value: pending, label: Pendiente de revisión }
+            - { value: published, label: Publicado }
+            - { value: archived, label: Archivado }
+      - { name: published, label: Visible públicamente, type: boolean, default: false }
+
+actions:
+  - name: publish
+    label: Publicar y desplegar
+    workflow: deploy.yml
+    scope: repository
+    confirm: true
+
+settings:
+  content:
+    merge: true

@@ -1,0 +1,6 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+const items=(await getCollection('activities')).filter(a=>a.data.status==='published'&&a.data.active);
+---
+<MainLayout lang="va" title="Activitats" description="Activitats i iniciatives anuals de la Falla Els Velluters."><section class="page-hero"><p class="eyebrow">MOLT MÉS QUE FALLES</p><h1>Activitats</h1><p>La vida de la comissió continua durant tot l’any, amb cultura, esport, solidaritat i celebració.</p></section><section class="section-wrap section"><p class="notice">Contingut de mostra. Les activitats definitives i les fotos estan pendents de validació.</p><div class="activity-grid">{items.map((item,i)=>{const t=item.data.translations.va;return <article class="activity-card"><div class="activity-card-image">{String(i+1).padStart(2,'0')}</div><div class="activity-card-body"><p class="eyebrow">{item.data.category}</p><h3><a href={`/va/activitats/${item.data.slug}/`}>{t.title}</a></h3><p>{t.summary}</p></div></article>})}</div></section></MainLayout>

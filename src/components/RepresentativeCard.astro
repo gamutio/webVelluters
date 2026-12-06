@@ -1,0 +1,4 @@
+---
+const { item }=Astro.props;
+---
+<article class="activity-card"><img src={item.data.photo || '/images/representatives/comissio.svg'} alt={item.data.name} /><div class="activity-card-body"><p class="eyebrow">{item.data.role}</p><h3>{item.data.name}</h3></div></article>

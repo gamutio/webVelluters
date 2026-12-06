@@ -1,0 +1,5 @@
+---
+const { item, lang='va' } = Astro.props;
+const t=item.data.translations[lang];
+---
+<article class="activity-card"><div class="activity-card-image">V</div><div class="activity-card-body"><p class="eyebrow">{item.data.category}</p><h3><a href={`/${lang}/activitats/${item.data.slug}/`}>{t.title}</a></h3><p>{t.summary}</p></div></article>

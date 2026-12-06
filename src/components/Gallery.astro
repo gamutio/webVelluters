@@ -1,0 +1,10 @@
+---
+const { images=[], title='' }=Astro.props;
+---
+<div class="gallery" aria-label={title}>{images.map((image:any)=><figure><button type="button" class="gallery-image" data-src={image.src} aria-label={`${title}: ampliar imatge`}><img src={image.src} alt={image.alt}/></button></figure>)}</div>
+<dialog class="gallery-dialog"><button type="button" aria-label="Tancar">×</button><img src="" alt="" /></dialog>
+<script>
+const dialog=document.querySelector('.gallery-dialog') as HTMLDialogElement|null;
+document.querySelectorAll('.gallery-image').forEach(button=>button.addEventListener('click',()=>{const img=dialog?.querySelector('img');if(dialog&&img){img.src=(button as HTMLElement).dataset.src||'';dialog.showModal();}}));
+dialog?.querySelector('button')?.addEventListener('click',()=>dialog.close());
+</script>

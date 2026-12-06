@@ -1,0 +1,39 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import SectionCard from "../../components/SectionCard.astro";
+import news from "../../content/news.json";
+---
+<MainLayout lang="va" title="Inici" description="Web oficial de la Falla Avinguda de l’Oest – Els Velluters, València.">
+  <section class="hero">
+    <img class="hero-media" src="/images/hero-placeholder.svg" alt="Proposta gràfica provisional del monument faller" />
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <p class="eyebrow">FALLA AVINGUDA DE L’OEST · VALÈNCIA</p>
+      <h1>Som Velluters.<br /><em>Junts, molt més.</em></h1>
+      <p>Tradició, cultura i il·lusió compartida al cor de València.</p>
+      <a class="button button-light" href="/va/monuments/">Descobrix els nostres monuments</a>
+    </div>
+    <div class="hero-stamp"><span>EXERCICI</span><strong>2026<br />— 2027</strong></div>
+  </section>
+  <section class="intro section-wrap">
+    <p class="eyebrow dark">UNA COMISSIÓ, MOLTES HISTÒRIES</p>
+    <h2>Una falla oberta al barri<br />i a la ciutat.</h2>
+    <p class="intro-copy">Som una comissió amb història, compromesa amb les Falles, la cultura i la vida del nostre casal. Esta web és la porta d'entrada a tot allò que compartim.</p>
+  </section>
+  <section class="feature-grid section-wrap">
+    <SectionCard number="01" title="La comissió" text="Persones, activitats i vida de casal." href="/va/comissio/" />
+    <SectionCard number="02" title="Monuments" text="La falla gran, la infantil i el seu recorregut." href="/va/monuments/" />
+    <SectionCard number="03" title="La nostra història" text="Un arxiu viu dels exercicis i de la gent que els ha fet possibles." href="/va/arxiu/" />
+  </section>
+  <section class="news-band">
+    <div class="section-wrap news-layout">
+      <div><p class="eyebrow">AL DIA</p><h2>Actualitat<br />Velluters</h2><a class="text-link" href="/va/actualitat/">Tota l'actualitat ↗</a></div>
+      <article class="news-item"><span>{news[0].date}</span><h3>{news[0].title}</h3><p>{news[0].summary}</p></article>
+      <article class="news-item"><span>AGENDA</span><h3>La vida de la falla, acte a acte</h3><p>Pròximament trobaràs ací els actes i les cites de la comissió.</p></article>
+    </div>
+  </section>
+  <section class="closing section-wrap">
+    <div><p class="eyebrow dark">CULTURA I TRADICIÓ</p><h2>El Betlem també<br />forma part de nosaltres.</h2><p>Un projecte col·lectiu que manté viva la creativitat i la tradició.</p><a class="text-link" href="/va/activitats/">Visita el nostre Betlem ↗</a></div>
+    <div class="closing-art"><span>V</span><small>#somvelluters</small></div>
+  </section>
+</MainLayout>

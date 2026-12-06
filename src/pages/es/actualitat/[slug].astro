@@ -1,0 +1,7 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths(){const news=(await getCollection('news')).filter(x=>x.data.status==='published'&&x.data.published!==false);const events=(await getCollection('events')).filter(x=>x.data.status==='published'&&x.data.published!==false);return [...news.map(x=>({params:{slug:x.data.slug},props:{item:x,type:'news'}})),...events.map(x=>({params:{slug:x.data.slug},props:{item:x,type:'event'}}))];}
+const {item,type}=Astro.props; const t=item.data.translations.es;
+---
+<MainLayout lang="es" title={t.title} description={t.summary||t.description||''}><section class="page-hero"><p class="eyebrow">{type==='news'?'Noticia':'Agenda'}</p><h1>{t.title}</h1></section><section class="section-wrap section prose"><p>{t.summary||t.description||''}</p>{t.body&&<p>{t.body}</p>}<p class="notice">Contenido editorial provisional pendiente de validar.</p></section></MainLayout>

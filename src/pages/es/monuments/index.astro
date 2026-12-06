@@ -1,0 +1,6 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+const monuments=(await getCollection('monuments')).filter(m=>m.data.status==='published').sort((a,b)=>b.data.exerciseId.localeCompare(a.data.exerciseId));
+---
+<MainLayout lang="es" title="Monumentos" description="Monumentos mayor y infantil por ejercicio."><section class="page-hero"><p class="eyebrow">ARTE Y MEMORIA</p><h1>Nuestros monumentos</h1><p>Falla mayor y infantil, artistas y ejercicios documentados.</p></section><section class="section-wrap section"><p class="notice">Fichas provisionales pendientes de validar con la comisión.</p><div class="monument-grid">{monuments.map(item=>{const t=item.data.translations.es;return <article class="monument-card"><div class="monument-image">{item.data.mainImage?<img src={item.data.mainImage} alt={t.title}/>:<span style="font:600 36px var(--serif);color:var(--navy)">{t.title}</span>}</div><div class="monument-body"><p class="eyebrow">{item.data.type==='major'?'Monumento mayor':'Monumento infantil'} · {item.data.exerciseId}</p><h2><a href={`/es/monuments/${t.slug}/`}>{t.title}</a></h2><p>{item.data.artist ? `Artista: ${item.data.artist}` : 'Artista pendiente de validar'}</p></div></article>})}</div></section></MainLayout>

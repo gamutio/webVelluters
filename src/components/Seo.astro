@@ -1,0 +1,15 @@
+---
+const { title, description, lang='va', path='/' } = Astro.props;
+const url=`https://fallavelluters.com${path}`;
+const other=path.replace(/^\/(va|es)/, lang==='va'?'/es':'/va');
+---
+<title>{title} · Falla Els Velluters</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+<link rel="alternate" hreflang={lang} href={url} />
+<link rel="alternate" hreflang={lang==='va'?'es':'va'} href={`https://fallavelluters.com${other}`} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:locale" content={lang==='va'?'ca_ES':'es_ES'} />

@@ -1,0 +1,7 @@
+---
+const { item, lang='va' } = Astro.props;
+const t=item.data.translations[lang];
+const d=new Date(item.data.startDateTime);
+const past=d.getTime()<Date.now();
+---
+<article class:list={['event-card',{past}]}><div class="event-date"><strong>{d.getDate()}</strong><span>{d.toLocaleDateString(lang==='va'?'ca-ES':'es-ES',{month:'short'}).toUpperCase()}</span></div><div><h3><a href={`/${lang}/actualitat/${item.data.slug}/`}>{t.title}</a></h3><p>{item.data.location || (lang==='va'?'Lloc pendent':'Lugar pendiente')}</p></div><span class="event-status">{past?(lang==='va'?'Celebrat':'Celebrado'):(lang==='va'?'Properament':'Próximamente')}</span></article>

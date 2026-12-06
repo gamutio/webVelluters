@@ -1,0 +1,5 @@
+---
+const { item, lang='va' } = Astro.props;
+const t=item.data.translations[lang];
+---
+<article class="news-card"><time datetime={item.data.date.toISOString?.() || item.data.date}>{new Date(item.data.date).toLocaleDateString(lang==='va'?'ca-ES':'es-ES')}</time><h3><a href={`/${lang}/actualitat/${item.data.slug}/`}>{t.title}</a></h3><p>{t.summary}</p></article>

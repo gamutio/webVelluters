@@ -1,0 +1,6 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+const sponsors=(await getCollection('sponsors')).filter(s=>s.data.status==='published'&&s.data.active).sort((a,b)=>a.data.order-b.data.order);
+---
+<MainLayout lang="va" title="Col·laboradors" description="Empreses i entitats que col·laboren amb la Falla Els Velluters."><section class="page-hero"><p class="eyebrow">AMICS DE LA FALLA</p><h1>Col·laboradors</h1><p>Comerços, empreses i entitats que fan possible que els projectes de la comissió siguen una realitat.</p></section><section class="section-wrap section"><p class="notice">Logotips i dades pendents de validació i aportació per part de la comissió.</p><div class="sponsor-grid">{sponsors.map(s=>{const content=<div><img src={s.data.logo} alt={s.data.name}/><h3>{s.data.name}</h3><p>{s.data.category||'Col·laborador de la comissió'}</p></div>;return s.data.website?<a class="sponsor-card" href={s.data.website} target="_blank" rel="noopener">{content}</a>:<article class="sponsor-card">{content}</article>})}</div></section></MainLayout>

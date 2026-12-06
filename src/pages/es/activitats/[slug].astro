@@ -1,0 +1,7 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths(){const items=(await getCollection('activities')).filter(item=>item.data.status==='published'&&item.data.active);return items.map(item=>({params:{slug:item.data.slug},props:{item}}));}
+const {item}=Astro.props; const t=item.data.translations.es;
+---
+<MainLayout lang="es" title={t.title} description={t.summary||''}><section class="page-hero"><p class="eyebrow">{item.data.category}</p><h1>{t.title}</h1></section><section class="section-wrap section prose"><p>{t.summary||''}</p><p>{t.description||'Descripción detallada pendiente de validar.'}</p><p class="notice">Actividad vinculada al ejercicio {item.data.exerciseIds.join(', ')||'pendiente'}.</p></section></MainLayout>

@@ -1,0 +1,33 @@
+---
+const { lang = "va" } = Astro.props;
+const va = lang === "va";
+const links = [
+  ['/', va?'Inici':'Inicio'],   ['/comissio/','La comissió'], ['/activitats/','Activitats'], ['/monuments/','Monuments'], ['/actualitat/','Actualitat i agenda'], ['/arxiu/','Arxiu històric'], ['/collaboradors/','Col·laboradors'], ['/merchandising/','Merchandising'], ['/contacte/','Contacte']
+];
+if (!va) links.splice(1,8, ['/comissio/','La comisión'], ['/activitats/','Actividades'], ['/monuments/','Monumentos'], ['/actualitat/','Actualidad y agenda'], ['/arxiu/','Archivo histórico'], ['/collaboradors/','Colaboradores'], ['/merchandising/','Merchandising'], ['/contacte/','Contacto']);
+const path = Astro.url.pathname;
+const pairs: Record<string,string> = {'comissio':'comision','comision':'comissio','activitats':'actividades','actividades':'activitats','monuments':'monumentos','monumentos':'monuments','actualitat':'actualidad','actualidad':'actualitat','arxiu':'archivo','archivo':'arxiu','collaboradors':'colaboradores','colaboradores':'collaboradors','contacte':'contacto','contacto':'contacte','historia':'archivo','belen':'activitats'};
+const segments=path.split('/').filter(Boolean);
+const mapped=segments.length>1?(pairs[segments[1]]||segments.slice(1).join('/')):'';
+const vaUrl=segments[0]==='va'?path:`/va/${mapped}${segments.length>1?'/':''}`;
+const esUrl=segments[0]==='es'?path:`/es/${mapped}${segments.length>1?'/':''}`;
+---
+<header class="site-header">
+  <a class="brand" href={`/${lang}/`} aria-label={va?'Falla Velluters, inici':'Falla Velluters, inicio'}>
+    <span class="brand-mark" aria-hidden="true">V</span>
+    <span class="brand-copy"><strong>ELS VELLUTERS</strong><small>FALLA AVINGUDA DE L’OEST</small></span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label={va?'Obrir menú':'Abrir menú'}><span></span><span></span><span></span></button>
+  <nav id="main-nav" class="main-nav" aria-label={va?'Navegació principal':'Navegación principal'}>
+    {links.map(([slug,label]) => <a href={`/${lang}${slug}`} class:list={{active:path.startsWith(`/${lang}${slug}`) && slug !== '/'}} aria-current={slug==='/'&&path===`/${lang}/`?'page':undefined}>{label}</a>)}
+  </nav>
+  <div class="language-switch" aria-label={va?'Idioma':'Idioma'}>
+    <a href={vaUrl} aria-current={va?'page':undefined}>VA</a>
+    <a href={esUrl} aria-current={!va?'page':undefined}>ES</a>
+  </div>
+</header>
+<script>
+const button=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.main-nav');
+button?.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));nav?.classList.toggle('open',!open);});
+</script>
