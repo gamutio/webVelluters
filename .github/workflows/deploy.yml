@@ -38,7 +38,7 @@ jobs:
       - name: Build
         run: npm run build
       - name: Upload site over SFTP
-        if: ${{ github.event_name != 'pull_request' && secrets.SFTP_HOST != '' && secrets.SFTP_USERNAME != '' && secrets.SFTP_PRIVATE_KEY != '' && secrets.SFTP_REMOTE_PATH != '' }}
+        if: ${{ github.event_name != 'pull_request' }}
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SFTP_HOST }}

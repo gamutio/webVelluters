@@ -619,7 +619,7 @@ actions:
   - name: publish
     label: Publicar y desplegar
     workflow: deploy.yml
-    scope: repository
+    scope: sidebar
     confirm: true
 
 settings:
